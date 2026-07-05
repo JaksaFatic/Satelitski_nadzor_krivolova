@@ -1,0 +1,24 @@
+# Podaci — generisani/skinuti, ne idu u git (osim zona)
+data/airbus/
+data/fgsc23/
+outputs/*
+!outputs/.gitkeep
+*.pth
+*.pt
+*.ckpt
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+env/
+
+# Editori
+.ipynb_checkpoints/
+.vscode/
+.idea/
+.DS_Store
+kaggle.json
+Projekat.zip
+*.zip

@@ -1,0 +1,45 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Zaštićena zona Bar (stalna)",
+        "seasonal": false
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [18.95, 42.00],
+            [19.15, 42.00],
+            [19.15, 42.15],
+            [18.95, 42.15],
+            [18.95, 42.00]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Sezonska zabrana - Ulcinj (maj-septembar)",
+        "seasonal": true,
+        "ban_start": 5,
+        "ban_end": 9
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [19.15, 41.85],
+            [19.40, 41.85],
+            [19.40, 42.00],
+            [19.15, 42.00],
+            [19.15, 41.85]
+          ]
+        ]
+      }
+    }
+  ]
+}

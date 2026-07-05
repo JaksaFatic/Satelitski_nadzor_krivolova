@@ -1,0 +1,24 @@
+# Osnovno
+numpy
+pandas
+matplotlib
+tqdm
+
+# Duboko učenje
+torch
+torchvision
+
+# Obrada slika
+opencv-python
+Pillow
+
+# Metrike
+scikit-learn
+
+# Geolokacija (Faza 3)
+shapely
+
+# Opciono (nisu obavezni za pokretanje):
+# geopandas   # napredniji rad sa GIS slojevima
+# folium      # interaktivne mape upozorenja
+# kaggle      # preuzimanje pravih dataseta
