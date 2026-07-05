@@ -1,14 +1,3 @@
-"""
-FAZA 2 — Trening U-Net modela za detekciju brodova.
-
-Pokretanje (iz korijena projekta):
-    python -m src.detection.train
-
-Snima:
-  - outputs/unet_airbus.pth   (težine)
-  - ispisuje loss, IoU i F1 po epohi
-"""
-
 import sys
 from pathlib import Path
 

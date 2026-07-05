@@ -1,22 +1,3 @@
-"""
-GLAVNI PIPELINE — spaja sve tri komponente (specifikacija, poglavlje 3).
-
-Za jednu satelitsku sliku:
-  1. U-Net detektuje brodove -> maska -> isječci (bounding box)
-  2. ResNet-18 klasifikuje svaki isječak u jednu od 23 klase
-  3. Za svaki RIBARSKI brod, provjeri koordinate + datum protiv zaštićenih zona
-  4. Ako je u zabranjenoj zoni -> generiši upozorenje
-
-Pokretanje (iz korijena projekta):
-    python -m scripts.run_pipeline --image data/airbus/train_v2/dummy_0000.png \\
-        --lat 42.05 --lon 19.05 --date 2024-06-15
-
-Izlaz:
-  - outputs/pipeline_<ime>.png   (slika sa okvirima i oznakama)
-  - outputs/alerts.json          (lista upozorenja)
-  - ispis rezultata u konzolu
-"""
-
 import argparse
 import json
 import sys
@@ -38,7 +19,6 @@ def is_fishing(class_name: str) -> bool:
 
 
 def annotate(image: np.ndarray, results: list) -> np.ndarray:
-    """Nacrta okvire i oznake na slici. Ribarski = crveno, ostalo = zeleno."""
     out = cv2.cvtColor(image.copy(), cv2.COLOR_RGB2BGR)
     for r in results:
         x, y, w, h = r["bbox"]
@@ -73,8 +53,6 @@ def run(image_path: Path, lat: float, lon: float, date: str):
                         "confidence": conf, "fishing": fishing})
 
         if fishing:
-            # (U pravom sistemu bi se centroid preveo u lat/lon preko geolokacije
-            #  snimka; ovdje koristimo koordinate cijelog snimka radi demonstracije.)
             zone = zones.check(lat, lon, date)
             if zone:
                 alerts.append(make_alert(image_id, lat, lon, date, zone, cls, conf).to_dict())

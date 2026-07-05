@@ -1,15 +1,3 @@
-"""
-FAZA 1 — Trening ResNet-18 klasifikatora na FGSC-23.
-
-Pokretanje (iz korijena projekta):
-    python src/classification/train.py
-
-Na kraju sačuva:
-  - outputs/resnet18_fgsc23.pth        (težine modela)
-  - outputs/confusion_matrix.png       (konfuziona matrica)
-  - ispiše accuracy + classification report u konzolu
-"""
-
 import sys
 from pathlib import Path
 

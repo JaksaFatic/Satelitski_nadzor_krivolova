@@ -1,22 +1,9 @@
-"""
-FAZA 1 — Učitavanje FGSC-23 dataseta za klasifikaciju.
-
-Pretpostavka: slike su organizovane po folderima klasa, npr.
-    data/fgsc23/train/<naziv_klase>/*.jpg
-    data/fgsc23/test/<naziv_klase>/*.jpg
-
-VAŽNO: Provjeri stvarnu strukturu FGSC-23 kad ga skineš. Ako dolazi kao
-jedan folder + split fajl umjesto train/test podfoldera, prilagodi ovdje
-(najlakše: ručno rasporedi u train/ i test/ pa ostavi ImageFolder).
-"""
-
 import torch
 from torch.utils.data import DataLoader
 from torchvision import datasets, transforms
 
 import config
 
-# Standardne ImageNet vrijednosti (jer koristimo pretrained ResNet)
 _MEAN = [0.485, 0.456, 0.406]
 _STD = [0.229, 0.224, 0.225]
 
@@ -38,9 +25,6 @@ def get_transforms(train: bool = True):
 
 
 def get_dataloaders():
-    """
-    Vraća (train_loader, test_loader, class_names).
-    """
     train_ds = datasets.ImageFolder(config.FGSC_TRAIN, transform=get_transforms(train=True))
     test_ds = datasets.ImageFolder(config.FGSC_TEST, transform=get_transforms(train=False))
 

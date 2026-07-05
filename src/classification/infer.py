@@ -1,7 +1,3 @@
-"""
-FAZA 1 (inferenca) — Klasifikuje jedan isječak broda u jednu od 23 klase.
-"""
-
 from pathlib import Path
 
 import numpy as np
@@ -24,9 +20,6 @@ def load_classifier(ckpt_path: Path = config.CLS_CKPT, device: str = config.DEVI
 
 @torch.no_grad()
 def classify_crop(model, classes, crop: np.ndarray, device: str = config.DEVICE):
-    """
-    crop: RGB numpy niz (H, W, 3). Vraća (naziv_klase, confidence).
-    """
     tfm = get_transforms(train=False)
     tensor = tfm(Image.fromarray(crop)).unsqueeze(0).to(device)
     probs = torch.softmax(model(tensor), dim=1)[0]

@@ -1,10 +1,3 @@
-"""
-Centralna konfiguracija projekta.
-
-Sve putanje i hiperparametri su na jednom mjestu. Ako preseliš projekat na
-Kaggle, ovdje mijenjaš samo putanje, ništa drugo.
-"""
-
 from pathlib import Path
 
 import torch

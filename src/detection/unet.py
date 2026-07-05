@@ -1,21 +1,8 @@
-"""
-FAZA 2 — U-Net arhitektura za semantičku segmentaciju brodova.
-
-U-Net ima dva dijela:
-  - encoder (silazna putanja): postepeno smanjuje sliku i hvata "šta je na slici"
-  - decoder (uzlazna putanja): vraća na originalnu rezoluciju i hvata "gdje je"
-  - skip veze: spajaju encoder i decoder na istom nivou da se ne izgubi detalj
-
-Ulaz:  RGB slika (3 kanala)
-Izlaz: 1 kanal (logit po pikselu; sigmoid -> vjerovatnoća da je piksel brod)
-"""
-
 import torch
 import torch.nn as nn
 
 
 class DoubleConv(nn.Module):
-    """Dva puta (conv 3x3 -> BatchNorm -> ReLU). Osnovni gradivni blok U-Neta."""
 
     def __init__(self, in_ch: int, out_ch: int):
         super().__init__()
@@ -42,10 +29,8 @@ class UNet(nn.Module):
         self.enc4 = DoubleConv(base * 4, base * 8)
         self.pool = nn.MaxPool2d(2)
 
-        # Dno (bottleneck)
         self.bottleneck = DoubleConv(base * 8, base * 16)
 
-        # Decoder (ConvTranspose udvostručuje rezoluciju)
         self.up4 = nn.ConvTranspose2d(base * 16, base * 8, kernel_size=2, stride=2)
         self.dec4 = DoubleConv(base * 16, base * 8)
         self.up3 = nn.ConvTranspose2d(base * 8, base * 4, kernel_size=2, stride=2)
@@ -55,11 +40,9 @@ class UNet(nn.Module):
         self.up1 = nn.ConvTranspose2d(base * 2, base, kernel_size=2, stride=2)
         self.dec1 = DoubleConv(base * 2, base)
 
-        # Izlaz: 1x1 conv svede na out_ch kanala
         self.out = nn.Conv2d(base, out_ch, kernel_size=1)
 
     def forward(self, x):
-        # Encoder + pamćenje izlaza za skip veze
         e1 = self.enc1(x)
         e2 = self.enc2(self.pool(e1))
         e3 = self.enc3(self.pool(e2))
@@ -67,7 +50,6 @@ class UNet(nn.Module):
 
         b = self.bottleneck(self.pool(e4))
 
-        # Decoder: uzlazni sample + spajanje (concat) sa odgovarajućim encoder izlazom
         d4 = self.dec4(torch.cat([self.up4(b), e4], dim=1))
         d3 = self.dec3(torch.cat([self.up3(d4), e3], dim=1))
         d2 = self.dec2(torch.cat([self.up2(d3), e2], dim=1))
@@ -77,7 +59,6 @@ class UNet(nn.Module):
 
 
 if __name__ == "__main__":
-    # Brzi test: provjeri da izlaz ima isti prostorni oblik kao ulaz
     net = UNet()
     dummy = torch.randn(2, 3, 256, 256)
     y = net(dummy)
